@@ -1,3 +1,50 @@
+//! # Bevy Fluent dynamic
+//!
+//! A plugin to add a multi-translation in your game, based on bevy_fluent, but
+//! which add a "dynamic" translation : With this plugin you can change language
+//! of you application with one call
+//!
+//! ## Features
+//!
+//! * **Dynamic translation** : Refresh auto of texts
+//! * **Arguments** : You can use all bevy_fluent features with args of texts
+//! * **Low cost** : Not in "Update" loop, use a single "command.queue" to update translation
+//! * **Flags and languages list** : You can list all available languages and load flags
+//!
+//! ## Quick start
+//!
+//! Add plugin :
+//!
+//! ```no_run
+//! use bevy::prelude::*;
+//! use bevy_fluent::{FluentPlugin, Locale};
+//! use i18n::{I18nPlugin, I18nState};
+//! use unic_langid::langid;
+//!
+//! fn main() {
+//!     App::new()
+//!         .add_plugins(DefaultPlugins)
+//!         .add_plugins(FluentPlugin)
+//!         .insert_resource(Locale::new(langid!("en-US")).with_default(langid!("en-US")))
+//!         .add_plugins(I18nPlugin)
+//!         .add_systems(OnEnter(I18nState::Ready), setup_ui)
+//!         .run();
+//! }
+//! ```
+//!
+//! ## Bevy Compatibility
+//!
+//! | Plugin Version | Bevy Version |
+//! | :--- | :--- |
+//! | `0.1.x` | `0.20` |
+//!
+//! ## License
+//!
+//! Licensed under either of:
+//! * DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE
+//!
+
+
 mod commands;
 mod components;
 mod font;
