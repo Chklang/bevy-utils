@@ -1,0 +1,6 @@
+(
+    locale: "fr-FR",
+    resources: [
+        "main.ftl",
+    ],
+)

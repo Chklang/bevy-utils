@@ -1,0 +1,41 @@
+{
+  "audio/the_mountain-dark-trailer-637781.mp3": {
+    "size": 4801515
+  },
+  "backgrounds/background01.jpg": {
+    "size": 68843
+  },
+  "backgrounds/background02.jpg": {
+    "size": 233006
+  },
+  "backgrounds/background03.jpg": {
+    "size": 210235
+  },
+  "backgrounds/background04.jpg": {
+    "size": 208779
+  },
+  "backgrounds/background05.jpg": {
+    "size": 204018
+  },
+  "fonts/Pacifico-Regular.ttf": {
+    "size": 315408
+  },
+  "locales/en-US/ico.png": {
+    "size": 27742
+  },
+  "locales/en-US/main.ftl": {
+    "size": 118
+  },
+  "locales/en-US/main.ftl.ron": {
+    "size": 75
+  },
+  "locales/fr-FR/ico.png": {
+    "size": 8963
+  },
+  "locales/fr-FR/main.ftl": {
+    "size": 257
+  },
+  "locales/fr-FR/main.ftl.ron": {
+    "size": 75
+  }
+}

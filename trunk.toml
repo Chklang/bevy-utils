@@ -1,0 +1,15 @@
+[build]
+# Entry point HTML
+target = "index.html"
+# Output dir
+dist = "target/wasm"
+# relative path for host (itch.io, GitHub Pages, sous-dossiers)
+public_url = "./"
+
+[watch]
+# Disable infinite loop when trunk build in target/wasm
+ignore = ["target"]
+
+[serve]
+# For bevy : Return real 404 if file missing
+no_spa = true

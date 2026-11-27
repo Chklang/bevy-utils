@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bvey game for tests</title>
+
+    <!-- Target Cargo.toml of crate "game" in workspace -->
+    <link data-trunk rel="rust" href="game/Cargo.toml" data-wasm-opt="z" />
+
+    <!-- Copy assets/ to target/wasm/assets/ -->
+    <link data-trunk rel="copy-dir" href="game/assets" />
+
+    <script>
+      // Intercept AudioContext par Bevy/cpal to unlock them after first gesture
+      (function () {
+        const audioContexts = [];
+        const OrigAudioContext = window.AudioContext || window.webkitAudioContext;
+        if (OrigAudioContext) {
+          window.AudioContext = function (...args) {
+            const ctx = new OrigAudioContext(...args);
+            audioContexts.push(ctx);
+            return ctx;
+          };
+          window.AudioContext.prototype = OrigAudioContext.prototype;
+        }
+
+        // Unlock audio after first interaction
+        const resumeAll = () => {
+          audioContexts.forEach((ctx) => {
+            if (ctx.state === "suspended") {
+              ctx.resume();
+            }
+          });
+        };
+
+        ["click", "touchstart", "keydown"].forEach((evt) => {
+          window.addEventListener(evt, resumeAll, { once: false });
+        });
+      })();
+    </script>
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #111;
+        }
+        canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Canvas bevy here -->
+</body>
+</html>

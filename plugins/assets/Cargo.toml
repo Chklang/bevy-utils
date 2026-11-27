@@ -1,0 +1,17 @@
+[package]
+name = "bevy_assets_manifest"
+version = "0.1.0"
+description = "A Bevy plugin that loads a JSON asset manifest and exposes a virtual directory tree."
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["bevy", "assets", "manifest", "wasm", "gamedev"]
+categories = ["game-development"]
+
+[dependencies]
+# Dépendance de base utilisée par toutes les plateformes (y compris WASM)
+bevy = { version = "0.20.1" }
+bevy_common_assets = { version = "0.18.0", features = ["json"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+thiserror = "2.0.21"

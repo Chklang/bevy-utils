@@ -1,0 +1,13 @@
+{
+  "locales/en-US/ico.png": { "size": 1 },
+  "locales/en-US/main.ftl": { "size": 1 },
+  "locales/en-US/main.ftl.ron": { "size": 1 },
+  "locales/fr-FR/ico.png": { "size": 1 },
+  "locales/fr-FR/main.ftl": { "size": 1 },
+  "locales/fr-FR/main.ftl.ron": { "size": 1 },
+  "locales/ja/ico.png": { "size": 1 },
+  "locales/ja/main.ftl": { "size": 1 },
+  "locales/ja/main.ftl.ron": { "size": 1 },
+  "fonts/pixel_latin.ttf": { "size": 1 },
+  "fonts/noto_jp.ttf": { "size": 1 }
+}

@@ -1,0 +1,25 @@
+[package]
+name = "bevy_fluent_dynamic"
+version = "0.1.0"
+description = "Automatic Fluent i18n loader and reactive text translation plugin for Bevy"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["bevy", "i18n", "fluent", "localization", "gamedev"]
+categories = ["game-development", "internationalization"]
+
+[dependencies]
+bevy_assets_manifest = { path = "../assets" }
+bevy = { version = "0.20.1", default-features = false, features = [
+    "bevy_asset",
+    "bevy_state",
+    "bevy_text",
+    "bevy_image",
+] }
+bevy_fluent = "0.16.0"
+fluent-bundle = "0.15"
+fluent_content = "0.0.5"
+unic-langid = { version = "0.9.6", features = ["macros"] }
+
+[dev-dependencies]
+bevy = { version = "0.20.1", default-features = false, features = ["file_watcher"] }

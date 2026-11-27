@@ -1,0 +1,42 @@
+[package]
+name = "game"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Bevy used by all versions (WASM, win, ...)
+bevy = { version = "0.20.1", features = ["mp3", "jpeg"] }
+bevy_common_assets = { version = "0.18.0", features = ["json"] }
+bevy_fluent = "0.16.0"
+fluent_content = "0.0.5"
+rand = "0.10.4"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+thiserror = "2.0.21"
+unic-langid = { version = "0.9.6", features = ["macros"] }
+
+
+bevy_assets_manifest = { path = "../plugins/assets" }
+bevy_fluent_dynamic = { path = "../plugins/i18n" }
+timer = "0.2.0"
+chrono = "0.4.45"
+
+
+[build-dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Enable dynamic_linking only if target ISN'T wasm32
+# Remove this line to build release mode, dynamic_linking not works else!
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+bevy = { version = "0.20.1", features = ["mp3", "jpeg", "dynamic_linking"] }
+
+# Enable getrandom only if target IS wasm
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { version = "0.4.3", features = ["wasm_js"] }
+
+[target.x86_64-pc-windows-msvc]
+linker = "rust-lld.exe"
+
+[target.wasm32-unknown-unknown]
+runner = "wasm-server-runner"
