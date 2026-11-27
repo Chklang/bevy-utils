@@ -44,7 +44,6 @@
 //! * DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE
 //!
 
-
 mod commands;
 mod components;
 mod font;

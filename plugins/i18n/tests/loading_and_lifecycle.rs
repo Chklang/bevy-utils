@@ -1,7 +1,9 @@
 mod common;
 
 use bevy::prelude::*;
-use bevy_fluent_dynamic::{I18nReady, I18nState, LocaleCommandsExt, LocalizedText, TranslationInfos};
+use bevy_fluent_dynamic::{
+    I18nReady, I18nState, LocaleCommandsExt, LocalizedText, TranslationInfos,
+};
 use unic_langid::langid;
 
 #[derive(Resource, Default)]
@@ -13,7 +15,6 @@ fn test_lifecycle_discovery_and_locale_switching() {
     app.init_resource::<ReadyEventTriggered>();
 
     app.add_observer(
-
         |_trigger: On<I18nReady>, mut triggered: ResMut<ReadyEventTriggered>| {
             triggered.0 = true;
         },
@@ -49,10 +50,7 @@ fn test_lifecycle_discovery_and_locale_switching() {
         .spawn((Text::new("placeholder"), LocalizedText::new("farewell")))
         .id();
     app.update();
-    assert_eq!(
-        app.world().get::<Text>(late_entity).unwrap().0,
-        "Goodbye!"
-    );
+    assert_eq!(app.world().get::<Text>(late_entity).unwrap().0, "Goodbye!");
 
     app.world_mut().commands().set_locale(langid!("fr-FR"));
     app.update();

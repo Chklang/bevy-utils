@@ -1,7 +1,7 @@
 //! A Bevy plugin that loads a JSON asset manifest at startup and exposes a
 //! virtual directory tree resource (`AssetFiles`) once loaded.
 //! The goal is to load assets in wasm context
-//! 
+//!
 //! ## Features
 //!
 //! * **Batch Loading**: Declare all your assets in a single configuration file.
@@ -14,12 +14,12 @@
 //!
 //! ```no_run
 //! use bevy::prelude::*;
-//! use bevy_assets_manifest::AssetsManifestPlugin;
+//! use bevy_assets_manifest::AssetsPlugin;
 //!
 //! fn main() {
 //!     App::new()
 //!         .add_plugins(DefaultPlugins)
-//!         .add_plugins(AssetsManifestPlugin::new("assets/manifest.json"))
+//!         .add_plugins(AssetsPlugin::default())
 //!         .run();
 //! }
 //! ```
@@ -45,7 +45,7 @@ pub use tree::{AssetDirectory, AssetFile, AssetFileType, AssetFiles, ListDirErro
 use bevy::prelude::*;
 use bevy_common_assets::json::JsonAssetPlugin;
 use manifest::ManifestParsed;
-use systems::{startup, wait_loading_manifest, ManifestConfig, ManifestHandle};
+use systems::{ManifestConfig, ManifestHandle, startup, wait_loading_manifest};
 
 /// Represents the loading lifecycle of the asset manifest.
 #[derive(States, Debug, Clone, PartialEq, Eq, Hash, Default)]

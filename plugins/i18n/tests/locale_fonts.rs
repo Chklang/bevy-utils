@@ -1,11 +1,11 @@
 mod common;
 
-use std::path::Path;
 use bevy::{
     prelude::*,
     text::{FontSize, FontSource},
 };
 use bevy_fluent_dynamic::{FontConfig, LocaleCommandsExt, LocalizedFont, LocalizedText};
+use std::path::Path;
 use unic_langid::langid;
 
 fn assert_font_path(tf: &TextFont, expected_path: &str) {

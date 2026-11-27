@@ -35,7 +35,10 @@ fn test_missing_key_fallback_strategies() {
 
     let show_key_entity = app
         .world_mut()
-        .spawn((Text::new("initial"), LocalizedText::new("missing-menu-item")))
+        .spawn((
+            Text::new("initial"),
+            LocalizedText::new("missing-menu-item"),
+        ))
         .id();
 
     let custom_fallback_entity = app

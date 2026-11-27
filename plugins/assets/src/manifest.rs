@@ -61,7 +61,12 @@ mod tests {
         });
 
         let file = found.unwrap_or_else(|| panic!("Expected file '{}' not found", expected_name));
-        assert_eq!(file.size(), expected_size, "Size mismatch for '{}'", expected_name);
+        assert_eq!(
+            file.size(),
+            expected_size,
+            "Size mismatch for '{}'",
+            expected_name
+        );
     }
 
     #[test]

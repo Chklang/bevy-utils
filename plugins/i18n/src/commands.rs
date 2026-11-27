@@ -2,7 +2,7 @@ use bevy::{ecs::system::SystemState, prelude::*};
 use bevy_fluent::{Locale, LocalizationBuilder};
 use unic_langid::LanguageIdentifier;
 
-use crate::resources::{refresh_all_texts, TranslationInfos};
+use crate::resources::{TranslationInfos, refresh_all_texts};
 
 pub trait LocaleCommandsExt {
     /// Updates the active locale and immediately refreshes all displayed `LocalizedText` entities.

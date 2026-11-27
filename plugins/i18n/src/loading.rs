@@ -37,7 +37,10 @@ pub(crate) fn startup_load_locales(
 
         let dirname = dir.name();
         let Ok(langid) = dirname.parse::<LanguageIdentifier>() else {
-            warn!("Ignored directory in '{}' (invalid language identifier): {dirname}", &locales_dir.0);
+            warn!(
+                "Ignored directory in '{}' (invalid language identifier): {dirname}",
+                &locales_dir.0
+            );
             continue;
         };
 

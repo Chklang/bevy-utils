@@ -1,10 +1,6 @@
 use bevy::prelude::*;
 
-use super::{
-    manifest::ManifestParsed,
-    tree::AssetFiles,
-    AssetFilesReady, ManifestState,
-};
+use super::{AssetFilesReady, ManifestState, manifest::ManifestParsed, tree::AssetFiles};
 
 /// Stores the configured path to the manifest asset.
 #[derive(Resource)]

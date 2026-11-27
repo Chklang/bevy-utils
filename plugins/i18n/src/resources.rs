@@ -4,7 +4,10 @@ use fluent_bundle::FluentArgs;
 use fluent_content::{Content, Request};
 use unic_langid::LanguageIdentifier;
 
-use crate::{components::{FluentArgValue, LocalizedText, apply_localization_to_entity}, font::DefaultFontConfig};
+use crate::{
+    components::{FluentArgValue, LocalizedText, apply_localization_to_entity},
+    font::DefaultFontConfig,
+};
 
 /// Defines the global fallback strategy when a Fluent translation key cannot be found.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -99,7 +102,12 @@ impl TranslationInfos {
     /// and always returns a `String`, applying the configured [`MissingKeyFallback`] if missing.
     ///
     /// Set `strip_isolating` to `true` to remove Fluent's `\u{2068}` / `\u{2069}` directional marks.
-    pub fn t_args(&self, key: &str, args: &[(&str, FluentArgValue)], strip_isolating: bool) -> String {
+    pub fn t_args(
+        &self,
+        key: &str,
+        args: &[(&str, FluentArgValue)],
+        strip_isolating: bool,
+    ) -> String {
         let mut fluent_args = FluentArgs::with_capacity(args.len());
         for (k, v) in args {
             fluent_args.set(*k, v.to_fluent_value());
@@ -169,7 +177,8 @@ pub(crate) fn refresh_all_texts(world: &mut World) {
         Option<Res<DefaultFontConfig>>,
     )> = SystemState::new(world);
 
-    let (translation_infos, asset_server, mut commands, mut query, default_font) = state.get_mut(world).unwrap();
+    let (translation_infos, asset_server, mut commands, mut query, default_font) =
+        state.get_mut(world).unwrap();
 
     for (entity, mut text, mut text_font, localized) in &mut query {
         apply_localization_to_entity(
@@ -180,7 +189,7 @@ pub(crate) fn refresh_all_texts(world: &mut World) {
             &translation_infos,
             &asset_server,
             &mut commands,
-            &default_font
+            &default_font,
         );
     }
 

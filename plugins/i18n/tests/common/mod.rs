@@ -13,7 +13,7 @@ use unic_langid::langid;
 
 pub fn create_test_app() -> App {
     let dir = Dir::default();
-    
+
     // Macro to register a locale in one line
     macro_rules! insert_locale {
         ($lang:expr) => {

@@ -103,8 +103,7 @@ struct LanguageButton {
 #[derive(Component)]
 struct SystemClockText;
 
-#[derive(Resource)]
-#[derive(Default)]
+#[derive(Resource, Default)]
 struct ClockRefreshTimer();
 
 fn setup_menu(

@@ -30,7 +30,9 @@ fn main() {
 }
 
 fn visit_dirs(base: &Path, dir: &Path, manifest: &mut BTreeMap<String, AssetMetadata>) {
-    let Ok(entries) = fs::read_dir(dir) else { return };
+    let Ok(entries) = fs::read_dir(dir) else {
+        return;
+    };
 
     for entry in entries.flatten() {
         let path = entry.path();
@@ -38,9 +40,10 @@ fn visit_dirs(base: &Path, dir: &Path, manifest: &mut BTreeMap<String, AssetMeta
             visit_dirs(base, &path, manifest);
         } else if path.is_file() {
             if let Some(file_name) = path.file_name().and_then(|n| n.to_str())
-                && (file_name == "manifest.json" || file_name.starts_with('.')) {
-                    continue;
-                }
+                && (file_name == "manifest.json" || file_name.starts_with('.'))
+            {
+                continue;
+            }
 
             if let (Ok(rel_path), Ok(metadata)) = (path.strip_prefix(base), entry.metadata()) {
                 let normalized = rel_path.to_string_lossy().replace('\\', "/");
